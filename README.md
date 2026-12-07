@@ -14,7 +14,9 @@ The product source is closed and lives in a private repository. This repository 
 
 ## Deployment
 
-A GitHub Actions workflow deploys the site to Azure Static Web Apps on every push to `main`. Pull requests get preview deployments. The deployment token is stored in the repository secrets, and nothing secret is kept in the repo.
+The site is served by GitHub Pages from the root of the `main` branch, at <https://www.templatisk.no>. There is no build step: every push to `main` is published automatically. The custom domain is set by the `CNAME` file, and `.nojekyll` turns off Jekyll processing.
+
+DNS is at Webhuset: `www` is a CNAME to `hausvik.github.io`. GitHub Pages cannot set custom HTTP headers, so the old security headers from Azure Static Web Apps are not sent.
 
 ## Contact
 
